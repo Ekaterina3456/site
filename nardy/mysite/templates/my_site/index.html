@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Нарды во Владивостоке">
+    <title>Федерация Нард</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css" media="all" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav>
+                <p class="web">
+                    <a class="img_a" href="/"><img src="../../media/image/Главная.png" alt="Главная"></a>
+                   {% for item in menu_items %}
+                        <a href="/{{ item.url }}">{{ item.title }}</a>
+                   {% endfor %}
+                </p>
+            </nav>
+        </header>
+
+        <div class="back">
+            <h1 class="top">Приморская общественная организация<br>"ФЕДЕРАЦИЯ НАРД"</h1>
+            <hr>
+            <h2 class="name">Основана в 2026 году</h2>
+        </div>
+
+        <div class="info">
+            <h2 class="events">События и новости</h2>
+            <hr>
+            <div class="section">
+                <div class="article">
+                    {% for post in post_list %}
+                    <div class="item" >
+                        <div class="image">
+                            <img src="{{ post.img.url }}" alt="изображение не загружено" width="500">
+                        </div>
+                        <div class="text">
+                            <h3><a href="/{{ post.id }}" class="texta">{{ post.title }}</a></h3>
+                            <p>{{ post.description|truncatewords:20 }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="about_game">
+            <h3> О нардах </h3>
+            <p> Нарды - это игра для двух игроков на специальной доске. Цель игры провести
+            все свои фишки по кругу в дом и убрать с доски раньше оппонента.
+            <br> Игра в нарды имеет древние корни и тесно связана с историей
+                различных народов. Она была популярна в разных культурах, от древних
+                греков и римлян до арабов и византийцев. С течением времени правила
+                игры немного изменялись, что привело к появлению различных вариантов нард.
+            <br>Игра в нарды не только развлекательное занятие, но и настоящее искусство
+                стратегии и тактики. Для успешной игры необходимо умение прогнозировать
+                ходы соперника, планировать свои действия и адаптировать стратегию в
+                зависимости от ситуации на доске. Мастерство в нардах требует не только
+                удачи, но и логики, выдержки и аналитического мышления. </p>
+        </div>
+
+        <footer>
+            <h3>Контакты:</h3>
+            <p>Приморская общественная организация "ФЕДЕРАЦИЯ НАРД"</p>
+        </footer>
+    </div>
+</body>
+</html>

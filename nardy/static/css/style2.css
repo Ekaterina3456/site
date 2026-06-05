@@ -1,0 +1,29 @@
+.container2 {
+display: grid;
+grid-template-columns: 150px auto auto 150px;
+grid-template-rows: repeat(3, auto);
+grid-template-areas:
+    "header header header header"
+    "info info info info"
+    "footer footer footer footer"
+}
+
+.feder {
+text-align: center;
+}
+
+.info2 {
+grid-area: info;
+background-color: #4285b4;
+width: cover;
+min-height: 800px;
+text-align: center;
+}
+
+item2 {
+text-align: center;
+}
+
+text2 {
+margin: 0 100px;
+}

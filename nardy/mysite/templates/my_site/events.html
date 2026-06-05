@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Нарды">
+    <title>Федерация Нард</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css" media="all" />
+</head>
+<body>
+    <div class="container3">
+        <header class="header">
+            <nav>
+                <p class="web">
+                    <a class="img_a" href="/"><img src="../../media/image/Главная.png" alt="Главная"></a>
+                   {% for item in menu_items %}
+                        <a href="/{{ item.url }}">{{ item.title }}</a>
+                   {% endfor %}
+                </p>
+            </nav>
+        </header>
+
+        <div class="back3">
+            <h1 class="evh1">Календарь турниров</h1>
+            <p class="evp">Предстоящие турниры Приморской Федерации нард</p>
+        </div>
+
+        <div class="future">
+            <h2 class="date3">Предстоящие события</h2>
+            <hr class="hr">
+            <div>
+            {% for ev in calendar_list %}
+                <div>
+                    {% if ev.status == False %}
+                    <div class="flex">
+                        <img src="{{ ev.img.url }}" alt="{{ ev.title }}" class="photo">
+                    <div>
+                        <h3>{{ ev.title }}</h3>
+                        <p>{{ ev.date2 }}</p>
+                        <p>{{ ev.town }}</p>
+                    </div>
+                    </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+
+        <div class="past">
+            <h2 class="date3">Прошедшие события</h2>
+            <hr class="hr">
+            <div>
+            {% for ev in calendar_list %}
+                <div>
+                    {% if ev.status == True %}
+                    <div class="flex">
+                        <img src="{{ ev.img.url }}" alt="{{ ev.title }}" class="photo">
+                    <div>
+                        <h3>{{ ev.title }}</h3>
+                        <p>{{ ev.date2 }}</p>
+                        <p>{{ ev.town }}</p>
+                    </div>
+                    </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+
+        <footer>
+            <h3>Контакты:</h3>
+            <p>Приморская общественная организация "ФЕДЕРАЦИЯ НАРД"</p>
+        </footer>
+    </div>
+</body>
+</html>

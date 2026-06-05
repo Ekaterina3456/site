@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Нарды">
+    <title>Федерация Нард</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css" media="all" />
+</head>
+<body>
+    <div class="container2">
+
+        <header class="header">
+            <nav>
+                <p class="web">
+                    <a class="img_a" href="/"><img src="../../media/image/Главная.png" alt="Главная"></a>
+                   {% for item in menu_items %}
+                        <a href="/{{ item.url }}">{{ item.title }}</a>
+                   {% endfor %}
+                </p>
+            </nav>
+        </header>
+
+        <div class="info4">
+            <div class="item2" >
+                <div class="image_detail">
+                    <img src="{{ home_post.img.url }}" alt="изображение не загружено" width="700">
+                </div>
+                <div class="text-detail">
+                    <h3>{{ home_post.title }}</h3>
+                    <p>{{ home_post.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h3>Контакты:</h3>
+            <p>Приморская общественная организация "ФЕДЕРАЦИЯ НАРД"</p>
+        </footer>
+
+    </div>
+</body>
+</html>
